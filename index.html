@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07131c">
+  <meta name="description" content="An original turn-based island defense strategy game.">
+  <title>Missile Commanders: Shattered Tide</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="Missile Commanders home">
+        <span class="wordmark-mark" aria-hidden="true">MC</span>
+        <span>MISSILE <b>COMMANDERS</b><small>SHATTERED TIDE</small></span>
+      </a>
+      <div class="topbar-actions">
+        <span id="save-status" class="save-status" aria-live="polite">No saved game</span>
+        <button id="help-button" class="icon-button" type="button" aria-label="Open help" title="Help">?</button>
+      </div>
+    </header>
+
+    <section id="start-screen" class="start-screen" aria-labelledby="start-title">
+      <div class="start-card">
+        <p class="eyebrow">TACTICAL ISLAND WARFARE</p>
+        <h1 id="start-title">Missile Commanders</h1>
+        <p class="start-subtitle">Build your defenses. Control the tide.</p>
+        <p class="start-copy">Command a remote island outpost, manage scarce resources, and outlast an adaptive opponent in a turn-based battle.</p>
+        <div class="start-options">
+          <label for="difficulty">Enemy difficulty</label>
+          <select id="difficulty">
+            <option value="easy">Easy</option>
+            <option value="normal" selected>Normal</option>
+            <option value="hard">Hard</option>
+          </select>
+          <label for="map-size">Battlefield size</label>
+          <select id="map-size">
+            <option value="standard" selected>Standard · 6×5</option>
+            <option value="large">Large · 8×6</option>
+          </select>
+          <label for="country-select">Your country</label>
+          <select id="country-select" aria-describedby="country-bonus"></select>
+          <p id="country-bonus" class="country-bonus"></p>
+        </div>
+        <button id="start-button" class="primary-button" type="button">Start New Campaign <span aria-hidden="true">→</span></button>
+        <button id="continue-button" class="text-button" type="button" hidden>Continue Saved Game</button>
+        <p class="original-work">An original game. Not affiliated with any existing game franchise.</p>
+      </div>
+    </section>
+
+    <section id="game-screen" class="game-screen" hidden>
+      <section class="status-strip" aria-label="Game status">
+        <div class="turn-display"><span class="eyebrow">TURN</span><strong id="turn-number">1</strong><span id="turn-phase">YOUR COMMAND</span></div>
+        <div class="resource-group" aria-label="Your resources">
+          <div class="resource"><span class="resource-icon credits-icon" aria-hidden="true">C</span><span><small>CREDITS</small><strong id="credits-value">1,000</strong></span></div>
+          <div class="resource"><span class="resource-icon energy-icon" aria-hidden="true">E</span><span><small>ENERGY</small><strong id="energy-value">100</strong></span></div>
+          <div class="resource"><span class="resource-icon research-icon" aria-hidden="true">R</span><span><small>RESEARCH</small><strong id="research-value">0</strong></span></div>
+          <div class="resource"><span class="resource-icon base-icon" aria-hidden="true">+</span><span><small>BASE</small><strong id="base-health">100 / 100</strong></span></div>
+        </div>
+        <div class="enemy-status"><span class="status-dot" aria-hidden="true"></span><span id="enemy-state">Enemy fleet idle</span></div>
+      </section>
+
+      <section class="battlefield-panel" aria-label="Battlefield">
+        <div class="battlefield-heading">
+          <div><p class="eyebrow">THE ARCHIPELAGO</p><h2>Battlefield</h2></div>
+          <div class="legend" aria-label="Map legend"><span><i class="legend-own"></i>Your island</span><span><i class="legend-enemy"></i>Hostile waters</span><span><i class="legend-unknown"></i>Unscouted</span></div>
+          <div class="campaign-route" aria-live="polite">
+            <span id="player-country-label"></span>
+            <span id="enemy-country-label"></span>
+            <span id="campaign-progress"></span>
+          </div>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="battlefield" width="1200" height="700" aria-label="Battlefield map. Select a highlighted tile to perform your chosen action." tabindex="0"></canvas>
+        </div>
+        <p id="map-hint" class="map-hint" aria-live="polite">Select a building card, then choose an open tile on your island.</p>
+      </section>
+
+      <section class="command-layout">
+        <section class="command-panel" aria-labelledby="actions-title">
+          <div class="section-heading"><div><p class="eyebrow">COMMAND DECK</p><h2 id="actions-title">Build &amp; deploy</h2></div><span id="selection-label" class="selection-label">Select an action</span></div>
+          <div id="building-cards" class="building-cards"></div>
+          <div id="unit-actions" class="unit-actions" aria-label="Available units"></div>
+          <div class="command-buttons">
+            <button id="end-turn-button" class="primary-button end-turn-button" type="button">End Turn <span aria-hidden="true">→</span></button>
+            <button id="cancel-action-button" class="secondary-button" type="button" disabled>Cancel Action</button>
+          </div>
+          <div class="utility-buttons">
+            <button id="new-game-button" class="utility-button" type="button">New Game</button>
+            <button id="save-button" class="utility-button" type="button">Save Game</button>
+            <button id="load-button" class="utility-button" type="button">Load Game</button>
+            <button id="delete-save-button" class="utility-button danger-text" type="button">Delete Save</button>
+            <button id="sound-toggle" class="utility-button" type="button" aria-pressed="true">Sound On</button>
+            <label class="volume-control" for="volume-slider"><span>Volume</span><input id="volume-slider" type="range" min="0" max="1" step="0.05" value="0.25"></label>
+          </div>
+        </section>
+        <aside class="event-panel" aria-labelledby="event-title">
+          <div class="section-heading"><div><p class="eyebrow">FIELD REPORT</p><h2 id="event-title">Event Log</h2></div><span class="live-indicator">LIVE</span></div>
+          <ol id="event-log" class="event-log" aria-live="polite" aria-relevant="additions"></ol>
+        </aside>
+      </section>
+    </section>
+
+    <footer class="site-footer"><span>SHATTERED TIDE <i>•</i> TACTICAL SIMULATION</span><span>ORIGINAL WORK <i>•</i> NO AFFILIATION</span></footer>
+  </main>
+
+  <dialog id="confirm-dialog" class="modal-dialog">
+    <form method="dialog"><p id="confirm-message"></p><div class="modal-actions"><button value="cancel" class="secondary-button">Cancel</button><button id="confirm-accept" value="confirm" class="primary-button">Confirm</button></div></form>
+  </dialog>
+  <dialog id="message-dialog" class="modal-dialog">
+    <form method="dialog"><p id="message-content"></p><div class="modal-actions"><button value="close" class="primary-button">Close</button></div></form>
+  </dialog>
+  <dialog id="help-dialog" class="modal-dialog help-dialog">
+    <form method="dialog"><p class="eyebrow">FIELD MANUAL</p><h2>Command guide</h2>
+      <div class="help-content">
+        <p>Choose a standard or large battlefield before starting. The enemy Command Center stays hidden until its tile is revealed.</p>
+        <p>Choose a country for a unique starting bonus. Each victory sends you to a new opponent; after four victories, face the Iran boss on Hard.</p>
+        <p>Build structures to grow your Credits and Energy. Select a card, then click an open highlighted tile on your island; marked ORE mines are reserved for Engineer Robots.</p>
+        <p>Select an active Missile Silo and click a revealed enemy tile to launch. Air Defense units may intercept missiles in range.</p>
+        <p>Use the level-up buttons during your build phase to upgrade each structure once per turn, up to level 3. Successful Air Defense interceptions launch a visible interceptor across the battlefield.</p>
+        <p>Robot Factories can build Assault Robots that cross the enemy island and remove 20% of a target structure's maximum HP every turn once they reach it, or Engineer Robots. Deploy an Engineer on a marked Credit Mine to collect 20–40 Credits each turn; on another open tile it moves to damaged buildings and repairs 20% of their maximum HP each turn. Robot Defense Cannons automatically shoot Assault Robots within five tiles.</p>
+        <p>Build a Research Lab to earn Research Points each turn. Select it to complete one technology per turn: Atomic Payload unlocks a one-use five-cell strike, Reactive Shield unlocks a stronger interceptor, and Smart Guidance improves missile accuracy.</p>
+        <p>Radar reveals a 3×3 area for two turns. Strikes reveal nearby tiles briefly. Destroy the enemy Command Center to win.</p>
+        <p><kbd>Esc</kbd> cancels an action · <kbd>Enter</kbd> ends your turn · <kbd>Space</kbd> starts or confirms.</p>
+      </div>
+      <div class="modal-actions"><button value="close" class="primary-button">Understood</button></div>
+    </form>
+  </dialog>
+  <dialog id="result-dialog" class="modal-dialog result-dialog">
+    <div><p id="result-eyebrow" class="eyebrow">CAMPAIGN REPORT</p><h2 id="result-title">Victory</h2><p id="result-summary"></p><div id="result-stats" class="result-stats"></div>
+      <div class="modal-actions"><button id="menu-button" class="secondary-button" type="button">Return to Main Screen</button><button id="again-button" class="primary-button" type="button">Continue to Next Country</button></div>
+    </div>
+  </dialog>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
