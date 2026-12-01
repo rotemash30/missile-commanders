@@ -50,6 +50,14 @@ export function bindUI(handlers) {
   document.getElementById("end-turn-button").addEventListener("click", () => callbacks.onEndTurn());
   document.getElementById("cancel-action-button").addEventListener("click", cancelSelection);
   document.getElementById("help-button").addEventListener("click", () => document.getElementById("help-dialog").showModal());
+  document.addEventListener("click", event => {
+    const button = event.target.closest("[data-help-topic]");
+    if (!button) return;
+    const topic = button.dataset.helpTopic;
+    const dialog = document.getElementById("help-dialog");
+    if (!dialog.open) dialog.showModal();
+    requestAnimationFrame(() => document.getElementById(`help-${topic}`)?.scrollIntoView({ block: "start", behavior: "smooth" }));
+  });
   document.getElementById("save-button").addEventListener("click", () => callbacks.onSave());
   document.getElementById("load-button").addEventListener("click", () => callbacks.onLoad());
   document.getElementById("delete-save-button").addEventListener("click", () => callbacks.onDeleteSave());

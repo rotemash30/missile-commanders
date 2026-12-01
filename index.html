@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#07131c">
   <meta name="description" content="An original turn-based island defense strategy game.">
   <title>Missile Commanders: Shattered Tide</title>
-  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/style.css?v=2">
 </head>
 <body>
   <main class="app-shell">
@@ -27,6 +27,17 @@
         <h1 id="start-title">Missile Commanders</h1>
         <p class="start-subtitle">Build your defenses. Control the tide.</p>
         <p class="start-copy">Command a remote island outpost, manage scarce resources, and outlast an adaptive opponent in a turn-based battle.</p>
+        <section class="quick-index" aria-labelledby="quick-index-title">
+          <h2 id="quick-index-title">Quick Index</h2>
+          <div class="quick-index-grid">
+            <button type="button" data-help-topic="objective"><span>01</span>Objective</button>
+            <button type="button" data-help-topic="resources"><span>02</span>Resources &amp; build</button>
+            <button type="button" data-help-topic="combat"><span>03</span>Missiles &amp; defense</button>
+            <button type="button" data-help-topic="robots"><span>04</span>Robots &amp; mines</button>
+            <button type="button" data-help-topic="research"><span>05</span>Research</button>
+            <button type="button" data-help-topic="campaign"><span>06</span>Campaign &amp; controls</button>
+          </div>
+        </section>
         <div class="start-options">
           <label for="difficulty">Enemy difficulty</label>
           <select id="difficulty">
@@ -113,16 +124,21 @@
   </dialog>
   <dialog id="help-dialog" class="modal-dialog help-dialog">
     <form method="dialog"><p class="eyebrow">FIELD MANUAL</p><h2>Command guide</h2>
+      <nav class="help-index" aria-label="Command guide index">
+        <button type="button" data-help-topic="objective">Objective</button>
+        <button type="button" data-help-topic="resources">Resources &amp; build</button>
+        <button type="button" data-help-topic="combat">Missiles &amp; defense</button>
+        <button type="button" data-help-topic="robots">Robots &amp; mines</button>
+        <button type="button" data-help-topic="research">Research</button>
+        <button type="button" data-help-topic="campaign">Campaign &amp; controls</button>
+      </nav>
       <div class="help-content">
-        <p>Choose a standard or large battlefield before starting. The enemy Command Center stays hidden until its tile is revealed.</p>
-        <p>Choose a country for a unique starting bonus. Each victory sends you to a new opponent; after four victories, face the Iran boss on Hard.</p>
-        <p>Build structures to grow your Credits and Energy. Select a card, then click an open highlighted tile on your island; marked ORE mines are reserved for Engineer Robots.</p>
-        <p>Select an active Missile Silo and click a revealed enemy tile to launch. Air Defense units may intercept missiles in range.</p>
-        <p>Use the level-up buttons during your build phase to upgrade each structure once per turn, up to level 3. Successful Air Defense interceptions launch a visible interceptor across the battlefield.</p>
-        <p>Robot Factories can build Assault Robots that cross the enemy island and remove 20% of a target structure's maximum HP every turn once they reach it, or Engineer Robots. Deploy an Engineer on a marked Credit Mine to collect 20–40 Credits each turn; on another open tile it moves to damaged buildings and repairs 20% of their maximum HP each turn. Robot Defense Cannons automatically shoot Assault Robots within five tiles.</p>
-        <p>Build a Research Lab to earn Research Points each turn. Select it to complete one technology per turn: Atomic Payload unlocks a one-use five-cell strike, Reactive Shield unlocks a stronger interceptor, and Smart Guidance improves missile accuracy.</p>
-        <p>Radar reveals a 3×3 area for two turns. Strikes reveal nearby tiles briefly. Destroy the enemy Command Center to win.</p>
-        <p><kbd>Esc</kbd> cancels an action · <kbd>Enter</kbd> ends your turn · <kbd>Space</kbd> starts or confirms.</p>
+        <section id="help-objective"><h3>01 · Objective</h3><p>Choose a standard or large battlefield. Destroy the enemy Command Center to win; the first side whose Command Center is destroyed loses.</p></section>
+        <section id="help-resources"><h3>02 · Resources &amp; building</h3><p>Generators add Energy, Factories add Credits, and both operate at the start of each turn. Select a card, then click a free highlighted tile on your island. Marked ore mines are reserved for Engineer Robots. Upgrade structures once per turn, up to level 3.</p></section>
+        <section id="help-combat"><h3>03 · Missiles &amp; defense</h3><p>Select an active Missile Silo, choose a revealed enemy tile, and confirm the launch. Air Defense units may intercept missiles within range and fire a visible interceptor. Radar reveals a 3×3 area; missile strikes reveal nearby tiles briefly.</p></section>
+        <section id="help-robots"><h3>04 · Robots &amp; mines</h3><p>Assault Robots cross the enemy island and remove 20% of a target structure's maximum HP each turn after reaching it. Engineers collect 20–40 Credits on ore mines or repair damaged buildings by 20% of maximum HP on other tiles. Robot Defense Cannons fire at Assault Robots within five tiles.</p></section>
+        <section id="help-research"><h3>05 · Research</h3><p>Build a Research Lab to gain Research Points each turn. One technology can be completed per turn: Atomic Payload adds a one-use five-cell strike, Reactive Shield strengthens interceptors, and Smart Guidance improves missile accuracy.</p></section>
+        <section id="help-campaign"><h3>06 · Campaign &amp; controls</h3><p>Choose a country for a unique starting bonus. Each victory advances to another opponent; after four victories, fight the Iran boss on Hard. <kbd>Esc</kbd> cancels · <kbd>Enter</kbd> ends your turn · <kbd>Space</kbd> starts or confirms.</p></section>
       </div>
       <div class="modal-actions"><button value="close" class="primary-button">Understood</button></div>
     </form>
@@ -132,6 +148,6 @@
       <div class="modal-actions"><button id="menu-button" class="secondary-button" type="button">Return to Main Screen</button><button id="again-button" class="primary-button" type="button">Continue to Next Country</button></div>
     </div>
   </dialog>
-  <script type="module" src="./js/main.js"></script>
+  <script type="module" src="./js/main.js?v=2"></script>
 </body>
 </html>

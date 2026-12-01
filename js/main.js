@@ -4,7 +4,7 @@ import { getRobotPurchaseCost, getUpgradeCost, upgradeBuilding, placeBuilding, p
 import { prepareMissile, resolveMissile } from "./combat.js";
 import { runEnemyTurn } from "./ai.js";
 import { saveGame, loadGame, hasSavedGame, deleteSavedGame, loadSettings, saveSettings, setBestScore } from "./storage.js";
-import { bindUI, update as updateUI } from "./ui.js";
+import { bindUI, update as updateUI } from "./ui.js?v=2";
 
 let state = null;
 let ui;

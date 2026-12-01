@@ -37,6 +37,12 @@ h1, h2, p { margin-top: 0; }
 .start-card h1 { margin: 14px 0 3px; font: 700 clamp(38px, 8vw, 60px)/.95 "Barlow Condensed", sans-serif; letter-spacing: 1px; text-transform: uppercase; }
 .start-subtitle { margin: 12px 0 22px; color: var(--gold); font: 600 18px "Rajdhani", sans-serif; letter-spacing: 1px; }
 .start-copy { max-width: 430px; margin-bottom: 25px; color: #a9bdc0; font: 14px/1.6 "Segoe UI", sans-serif; }
+.quick-index { margin: 0 0 18px; padding: 12px; border: 1px solid var(--line); background: #091820a8; }
+.quick-index h2 { margin: 0 0 8px; color: var(--mint); font: 700 11px "IBM Plex Mono", monospace; letter-spacing: 1.5px; text-transform: uppercase; }
+.quick-index-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+.quick-index-grid button { min-width: 0; min-height: 42px; padding: 6px 8px; border: 1px solid #29434a; background: #10232c; color: #c8d5d5; cursor: pointer; font: 700 10px/1.25 "Barlow Condensed", sans-serif; text-align: left; text-transform: uppercase; }
+.quick-index-grid button:hover, .quick-index-grid button:focus-visible { border-color: var(--mint); color: var(--mint); }
+.quick-index-grid button span { display: block; margin-bottom: 3px; color: var(--faint); font: 8px "IBM Plex Mono", monospace; }
 .start-options { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; align-items: center; margin: 0 0 16px; padding: 11px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--muted); font-size: 14px; }
 .start-options select { min-width: 0; max-width: 100%; padding: 7px 10px; border: 1px solid #34545c; background: #091820; color: var(--ink); }
 .country-bonus { grid-column: 1 / -1; margin: -4px 0 0; color: var(--gold); font: 11px/1.4 "IBM Plex Mono", monospace; }
@@ -118,6 +124,14 @@ h1, h2, p { margin-top: 0; }
 .site-footer { display: flex; justify-content: space-between; gap: 10px; margin-top: 15px; color: #5d7379; font: 9px "IBM Plex Mono", monospace; letter-spacing: .7px; }
 .site-footer i { color: var(--mint); font-style: normal; }
 .modal-dialog { width: min(460px, calc(100% - 28px)); padding: 0; border: 1px solid #3b5b63; background: #0b1b24; color: var(--ink); box-shadow: 0 25px 90px #000b; }
+.help-dialog { width: min(680px, calc(100% - 28px)); max-height: calc(100vh - 28px); }
+.help-dialog form { max-height: calc(100vh - 28px); overflow-y: auto; }
+.help-index { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 10px 0 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.help-index button { min-height: 34px; padding: 5px 7px; border: 1px solid #29434a; background: #10232c; color: #bdd0d1; cursor: pointer; font: 700 10px "Barlow Condensed", sans-serif; text-transform: uppercase; }
+.help-index button:hover, .help-index button:focus-visible { border-color: var(--mint); color: var(--mint); }
+.help-content section { scroll-margin-top: 12px; }
+.help-content h3 { margin: 14px 0 5px; color: var(--gold); font: 700 13px "IBM Plex Mono", monospace; }
+.help-content section:first-child h3 { margin-top: 0; }
 .modal-dialog::backdrop { background: #02080dc9; backdrop-filter: blur(3px); }
 .modal-dialog form, .result-dialog > div { padding: 24px; }
 .modal-dialog p { color: #bdccce; line-height: 1.55; }
@@ -149,6 +163,7 @@ kbd { padding: 2px 5px; border: 1px solid var(--line); border-radius: 2px; backg
 @media (max-width: 480px) {
   .app-shell { padding-right: 9px; padding-left: 9px; }
   .topbar { height: 62px; }
+  .quick-index-grid, .help-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .wordmark { font-size: 14px; }
   .wordmark-mark { width: 32px; height: 32px; }
   .save-status { max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 9px; }
